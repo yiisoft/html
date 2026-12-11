@@ -2,7 +2,8 @@
 
 ## 4.3.1 under development
 
-- no changes in this release.
+- New #291: Allow pass `null` as a value in CSS style array to `Html::cssStyleFromArray()`, `Html::addCssStyle()` and
+  `Tag::addStyle()` methods, nulled values will be ignored (@vjik)
 
 ## 4.3.0 November 22, 2026
 

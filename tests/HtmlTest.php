@@ -6,6 +6,7 @@ namespace Yiisoft\Html\Tests;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Yiisoft\Html\Html;
 use Yiisoft\Html\Tag\Div;
@@ -909,6 +910,8 @@ final class HtmlTest extends TestCase
             [' class="first second"', ['class' => ['first', 'second']]],
             ['', ['class' => []]],
             [' style="width: 100px; height: 200px;"', ['style' => ['width' => '100px', 'height' => '200px']]],
+            [' style="width: 100px;"', ['style' => ['width' => '100px', 'color' => null]]],
+            ['', ['style' => ['color' => null]]],
             [' value="42" name="position"', ['value' => 42, 'name' => 'position']],
             [
                 ' id="x" class="a b" data-a="1" data-b="2" style="width: 100px;" any=\'[1,2]\'',
@@ -1195,13 +1198,15 @@ final class HtmlTest extends TestCase
         $this->assertSame(['class' => 'test'], $attributes);
     }
 
-    public function testCssStyleFromArray(): void
+    #[TestWith(['width: 100px; height: 200px;', ['width' => '100px', 'height' => '200px']])]
+    #[TestWith(['width: 100px; height: 200px;', ['width' => '100px', 'color' => null, 'height' => '200px']])]
+    #[TestWith(['width: 0; content: ;', ['width' => '0', 'content' => '']])]
+    #[TestWith([null, []])]
+    #[TestWith([null, ['color' => null]])]
+    #[TestWith([null, ['color' => null, 'width' => null]])]
+    public function testCssStyleFromArray(?string $expected, array $style): void
     {
-        $this->assertSame('width: 100px; height: 200px;', Html::cssStyleFromArray([
-            'width' => '100px',
-            'height' => '200px',
-        ]));
-        $this->assertNull(Html::cssStyleFromArray([]));
+        $this->assertSame($expected, Html::cssStyleFromArray($style));
     }
 
     public function testCssStyleToArray(): void
@@ -1242,6 +1247,26 @@ final class HtmlTest extends TestCase
         ];
         Html::addCssStyle($attributes, ['color' => 'red'], false);
         $this->assertSame('width: 100px; color: red;', $attributes['style']);
+
+        $attributes = ['style' => 'width: 100px; height: 200px;'];
+        Html::addCssStyle($attributes, ['width' => null, 'color' => 'red']);
+        $this->assertSame('width: 100px; height: 200px; color: red;', $attributes['style']);
+
+        $attributes = ['style' => 'width: 100px; height: 200px;'];
+        Html::addCssStyle($attributes, ['width' => null, 'color' => 'red'], false);
+        $this->assertSame('width: 100px; height: 200px; color: red;', $attributes['style']);
+
+        $attributes = ['style' => ['width' => null, 'color' => 'red']];
+        Html::addCssStyle($attributes, ['width' => '100px']);
+        $this->assertSame('width: 100px; color: red;', $attributes['style']);
+
+        $attributes = ['style' => 'width: 100px;'];
+        Html::addCssStyle($attributes, ['width' => '', 'color' => 'red']);
+        $this->assertSame('width: ; color: red;', $attributes['style']);
+
+        $attributes = [];
+        Html::addCssStyle($attributes, ['width' => null]);
+        $this->assertNull($attributes['style']);
     }
 
     public function testRemoveCssStyle(): void

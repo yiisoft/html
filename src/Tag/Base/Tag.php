@@ -120,8 +120,8 @@ abstract class Tag implements NoEncodeStringableInterface
      *
      * @see Html::addCssStyle()
      *
-     * @param array<string, string>|string $style The new style string (e.g. `'width: 100px; height: 200px'`) or array
-     * (e.g. `['width' => '100px', 'height' => '200px']`).
+     * @param array<string, string|null>|string $style The new style string (e.g. `'width: 100px; height: 200px'`) or
+     * array (e.g. `['width' => '100px', 'height' => '200px']`). Null values in the array will be ignored.
      * @param bool $overwrite Whether to overwrite existing CSS properties if the new style contain them too.
      */
     final public function addStyle(array|string $style, bool $overwrite = true): static
