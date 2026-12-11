@@ -6,6 +6,7 @@ namespace Yiisoft\Html\Tests\Tag\Base;
 
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Yiisoft\Html\Tests\Objects\TestTag;
 use Yiisoft\Html\Tests\Support\ClassEnum;
@@ -209,6 +210,8 @@ final class TagTest extends TestCase
         yield ['<test style="width: 100px;">', 'width: 100px;'];
         yield ['<test style="width: 100px; height: 200px;">', ['width' => '100px', 'height' => '200px']];
         yield ['<test style="width: 100px;">', ['width' => '100px']];
+        yield ['<test style="width: 100px; height: 200px;">', ['width' => '100px', 'color' => null, 'height' => '200px']];
+        yield ['<test>', ['color' => null]];
     }
 
     #[DataProvider('dataAddStyle')]
@@ -238,6 +241,20 @@ final class TagTest extends TestCase
 
         $this->assertSame(
             '<test style="width: 100px; height: 300px;">',
+            $result,
+        );
+    }
+
+    #[TestWith(['width: 100px;'])]
+    #[TestWith([['width' => '100px']])]
+    public function testAddStyleMergingWithNullValue(array|string $style): void
+    {
+        $tag = (new TestTag())->addStyle($style);
+
+        $result = (string) $tag->addStyle(['width' => null, 'height' => '200px']);
+
+        $this->assertSame(
+            '<test style="width: 100px; height: 200px;">',
             $result,
         );
     }

@@ -2427,11 +2427,12 @@ final class Html
                     }
                     $html .= self::renderAttribute($name, self::encodeAttribute(implode(' ', $value)));
                 } elseif ($name === 'style') {
-                    /** @var array<string,string> $value */
-                    if (empty($value)) {
+                    /** @var array<string, string|null> $value */
+                    $style = self::cssStyleFromArray($value);
+                    if ($style === null) {
                         continue;
                     }
-                    $html .= self::renderAttribute($name, self::encodeAttribute(self::cssStyleFromArray($value)));
+                    $html .= self::renderAttribute($name, self::encodeAttribute($style));
                 } else {
                     $html .= self::renderAttribute($name, Json::htmlEncode($value), '\'');
                 }
@@ -2573,17 +2574,18 @@ final class Html
      * @see removeCssStyle()
      *
      * @param array<string, mixed> $attributes The HTML attributes to be modified.
-     * @param array<string, string>|string $style The new style string (e.g. `'width: 100px; height: 200px'`) or array
-     * (e.g. `['width' => '100px', 'height' => '200px']`).
+     * @param array<string, string|null>|string $style The new style string (e.g. `'width: 100px; height: 200px'`) or
+     * array (e.g. `['width' => '100px', 'height' => '200px']`). Null values in the array will be ignored.
      * @param bool $overwrite Whether to overwrite existing CSS properties if the new style contains them too.
      */
     public static function addCssStyle(array &$attributes, array|string $style, bool $overwrite = true): void
     {
         if (!empty($attributes['style'])) {
-            /** @var array<string, string> $oldStyle */
+            /** @var array<string, string|null> $oldStyle */
             // @phpstan-ignore-next-line argument.type (The style attribute is assumed to be a CSS string here)
             $oldStyle = is_array($attributes['style']) ? $attributes['style'] : self::cssStyleToArray($attributes['style']);
             $newStyle = is_array($style) ? $style : self::cssStyleToArray($style);
+            $newStyle = array_filter($newStyle, static fn(?string $value): bool => $value !== null);
             if (!$overwrite) {
                 foreach ($newStyle as $property => $_value) {
                     if (isset($oldStyle[$property])) {
@@ -2614,7 +2616,7 @@ final class Html
     public static function removeCssStyle(array &$attributes, string|array $properties): void
     {
         if (!empty($attributes['style'])) {
-            /** @var array<string, string> $style */
+            /** @var array<string, string|null> $style */
             // @phpstan-ignore-next-line argument.type (The style attribute is assumed to be a CSS string here)
             $style = is_array($attributes['style']) ? $attributes['style'] : self::cssStyleToArray($attributes['style']);
             foreach ((array) $properties as $property) {

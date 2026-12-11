@@ -910,6 +910,8 @@ final class HtmlTest extends TestCase
             [' class="first second"', ['class' => ['first', 'second']]],
             ['', ['class' => []]],
             [' style="width: 100px; height: 200px;"', ['style' => ['width' => '100px', 'height' => '200px']]],
+            [' style="width: 100px;"', ['style' => ['width' => '100px', 'color' => null]]],
+            ['', ['style' => ['color' => null]]],
             [' value="42" name="position"', ['value' => 42, 'name' => 'position']],
             [
                 ' id="x" class="a b" data-a="1" data-b="2" style="width: 100px;" any=\'[1,2]\'',
@@ -1245,6 +1247,26 @@ final class HtmlTest extends TestCase
         ];
         Html::addCssStyle($attributes, ['color' => 'red'], false);
         $this->assertSame('width: 100px; color: red;', $attributes['style']);
+
+        $attributes = ['style' => 'width: 100px; height: 200px;'];
+        Html::addCssStyle($attributes, ['width' => null, 'color' => 'red']);
+        $this->assertSame('width: 100px; height: 200px; color: red;', $attributes['style']);
+
+        $attributes = ['style' => 'width: 100px; height: 200px;'];
+        Html::addCssStyle($attributes, ['width' => null, 'color' => 'red'], false);
+        $this->assertSame('width: 100px; height: 200px; color: red;', $attributes['style']);
+
+        $attributes = ['style' => ['width' => null, 'color' => 'red']];
+        Html::addCssStyle($attributes, ['width' => '100px']);
+        $this->assertSame('width: 100px; color: red;', $attributes['style']);
+
+        $attributes = ['style' => 'width: 100px;'];
+        Html::addCssStyle($attributes, ['width' => '', 'color' => 'red']);
+        $this->assertSame('width: ; color: red;', $attributes['style']);
+
+        $attributes = [];
+        Html::addCssStyle($attributes, ['width' => null]);
+        $this->assertNull($attributes['style']);
     }
 
     public function testRemoveCssStyle(): void
