@@ -6,6 +6,7 @@ namespace Yiisoft\Html\Tests;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Yiisoft\Html\Html;
 use Yiisoft\Html\Tag\Div;
@@ -1195,13 +1196,15 @@ final class HtmlTest extends TestCase
         $this->assertSame(['class' => 'test'], $attributes);
     }
 
-    public function testCssStyleFromArray(): void
+    #[TestWith(['width: 100px; height: 200px;', ['width' => '100px', 'height' => '200px']])]
+    #[TestWith(['width: 100px; height: 200px;', ['width' => '100px', 'color' => null, 'height' => '200px']])]
+    #[TestWith(['width: 0; content: ;', ['width' => '0', 'content' => '']])]
+    #[TestWith([null, []])]
+    #[TestWith([null, ['color' => null]])]
+    #[TestWith([null, ['color' => null, 'width' => null]])]
+    public function testCssStyleFromArray(?string $expected, array $style): void
     {
-        $this->assertSame('width: 100px; height: 200px;', Html::cssStyleFromArray([
-            'width' => '100px',
-            'height' => '200px',
-        ]));
-        $this->assertNull(Html::cssStyleFromArray([]));
+        $this->assertSame($expected, Html::cssStyleFromArray($style));
     }
 
     public function testCssStyleToArray(): void

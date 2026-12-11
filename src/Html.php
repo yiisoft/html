@@ -2636,8 +2636,8 @@ final class Html
      *
      * @see cssStyleToArray()
      *
-     * @param array<string, string> $style The CSS style array. The array keys are the CSS property names,
-     * and the array values are the corresponding CSS property values.
+     * @param array<string, string|null> $style The CSS style array. The array keys are the CSS property names,
+     * and the array values are the corresponding CSS property values. Null values will be skipped.
      *
      * @return string|null The CSS style string. If the CSS style is empty, a null will be returned.
      */
@@ -2645,7 +2645,9 @@ final class Html
     {
         $result = '';
         foreach ($style as $name => $value) {
-            $result .= "$name: $value; ";
+            if ($value !== null) {
+                $result .= "$name: $value; ";
+            }
         }
 
         // Return null if empty to avoid rendering the "style" attribute.

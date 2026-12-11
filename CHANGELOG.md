@@ -2,7 +2,7 @@
 
 ## 4.3.1 under development
 
-- no changes in this release.
+- New #291: Allow `null` values in `Html::cssStyleFromArray()` and skip them (@vjik)
 
 ## 4.3.0 November 22, 2026
 
