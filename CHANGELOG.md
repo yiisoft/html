@@ -4,6 +4,7 @@
 
 - New #291: Allow pass `null` as a value in CSS style array to `Html::cssStyleFromArray()`, `Html::addCssStyle()` and
   `Tag::addStyle()` methods, nulled values will be ignored (@vjik)
+- Enh #293: Add return types to closures and arrow functions (@TomasVotruba)
 
 ## 4.3.0 November 22, 2026
 
