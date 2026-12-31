@@ -83,7 +83,7 @@ final class Optgroup extends NormalTag
     protected function generateContent(): string
     {
         $options = array_map(
-            fn(Option $option) => $option->selected(in_array($option->getValue(), $this->selection, true)),
+            fn(Option $option): Option => $option->selected(in_array($option->getValue(), $this->selection, true)),
             $this->options,
         );
 

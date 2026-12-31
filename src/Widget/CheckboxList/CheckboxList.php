@@ -135,7 +135,7 @@ final class CheckboxList implements NoEncodeStringableInterface
     public function checkboxWrapClass(?string ...$class): self
     {
         $new = clone $this;
-        $new->checkboxWrapAttributes['class'] = array_filter($class, static fn($c) => $c !== null);
+        $new->checkboxWrapAttributes['class'] = array_filter($class, static fn($c): bool => $c !== null);
         return $new;
     }
 
@@ -144,7 +144,7 @@ final class CheckboxList implements NoEncodeStringableInterface
         $new = clone $this;
         Html::addCssClass(
             $new->checkboxWrapAttributes,
-            array_filter($class, static fn($c) => $c !== null),
+            array_filter($class, static fn($c): bool => $c !== null),
         );
         return $new;
     }

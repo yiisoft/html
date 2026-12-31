@@ -129,7 +129,7 @@ final class RadioList implements NoEncodeStringableInterface
     public function radioWrapClass(?string ...$class): self
     {
         $new = clone $this;
-        $new->radioWrapAttributes['class'] = array_filter($class, static fn($c) => $c !== null);
+        $new->radioWrapAttributes['class'] = array_filter($class, static fn($c): bool => $c !== null);
         return $new;
     }
 
