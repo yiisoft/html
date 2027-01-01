@@ -13,6 +13,7 @@ use Yiisoft\Html\NoEncodeStringableInterface;
 use Yiisoft\Html\Tag\Input;
 
 use function is_array;
+use function strval;
 
 /**
  * `CheckboxList` represents a list of checkboxes and their corresponding labels.
@@ -135,7 +136,7 @@ final class CheckboxList implements NoEncodeStringableInterface
     public function checkboxWrapClass(?string ...$class): self
     {
         $new = clone $this;
-        $new->checkboxWrapAttributes['class'] = array_filter($class, static fn($c) => $c !== null);
+        $new->checkboxWrapAttributes['class'] = array_filter($class, static fn($c): bool => $c !== null);
         return $new;
     }
 
@@ -144,7 +145,7 @@ final class CheckboxList implements NoEncodeStringableInterface
         $new = clone $this;
         Html::addCssClass(
             $new->checkboxWrapAttributes,
-            array_filter($class, static fn($c) => $c !== null),
+            array_filter($class, static fn($c): bool => $c !== null),
         );
         return $new;
     }
@@ -262,7 +263,7 @@ final class CheckboxList implements NoEncodeStringableInterface
      */
     public function itemsFromValues(array $values, bool $encodeLabels = true): self
     {
-        $values = array_map('\strval', $values);
+        $values = array_map(strval(...), $values);
 
         return $this->items(
             array_combine($values, $values),
