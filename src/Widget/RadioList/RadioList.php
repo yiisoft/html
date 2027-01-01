@@ -11,6 +11,8 @@ use Yiisoft\Html\Html;
 use Yiisoft\Html\NoEncodeStringableInterface;
 use Yiisoft\Html\Tag\Input;
 
+use function strval;
+
 /**
  * `RadioList` represents a list of radios and their corresponding labels.
  */
@@ -129,7 +131,7 @@ final class RadioList implements NoEncodeStringableInterface
     public function radioWrapClass(?string ...$class): self
     {
         $new = clone $this;
-        $new->radioWrapAttributes['class'] = array_filter($class, static fn($c) => $c !== null);
+        $new->radioWrapAttributes['class'] = array_filter($class, static fn($c): bool => $c !== null);
         return $new;
     }
 
@@ -253,7 +255,7 @@ final class RadioList implements NoEncodeStringableInterface
      */
     public function itemsFromValues(array $values, bool $encodeLabels = true): self
     {
-        $values = array_map('\strval', $values);
+        $values = array_map(strval(...), $values);
 
         return $this->items(
             array_combine($values, $values),

@@ -8,6 +8,7 @@ use Stringable;
 use Yiisoft\Html\Tag\Base\NormalTag;
 
 use function in_array;
+use function strval;
 
 /**
  * @link https://www.w3.org/TR/html52/sec-forms.html#the-optgroup-element
@@ -76,14 +77,14 @@ final class Optgroup extends NormalTag
     public function selection(bool|float|int|string|Stringable|null ...$value): self
     {
         $new = clone $this;
-        $new->selection = array_map('\strval', $value);
+        $new->selection = array_map(strval(...), $value);
         return $new;
     }
 
     protected function generateContent(): string
     {
         $options = array_map(
-            fn(Option $option) => $option->selected(in_array($option->getValue(), $this->selection, true)),
+            fn(Option $option): Option => $option->selected(in_array($option->getValue(), $this->selection, true)),
             $this->options,
         );
 

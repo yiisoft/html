@@ -35,7 +35,7 @@ abstract class ListTag extends NormalTag
     public function strings(array $strings, array $attributes = [], bool $encode = true): static
     {
         $items = array_map(
-            static fn(string|Stringable|int|float|null $string) => (new Li())
+            static fn(string|Stringable|int|float|null $string): Li => (new Li())
                 ->content($string)
                 ->attributes($attributes)
                 ->encode($encode),

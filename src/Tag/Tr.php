@@ -99,7 +99,7 @@ final class Tr extends NormalTag
     private function makeDataCells(array $strings, array $attributes, bool $encode): array
     {
         return array_map(
-            static fn(string|Stringable|int|float|null $string) => (new Td())
+            static fn(string|Stringable|int|float|null $string): Td => (new Td())
                 ->content($string)
                 ->attributes($attributes)
                 ->encode($encode),
@@ -116,7 +116,7 @@ final class Tr extends NormalTag
     private function makeHeaderCells(array $strings, array $attributes, bool $encode): array
     {
         return array_map(
-            static fn(string|Stringable|int|float|null $string) => (new Th())
+            static fn(string|Stringable|int|float|null $string): Th => (new Th())
                 ->content($string)
                 ->attributes($attributes)
                 ->encode($encode),
